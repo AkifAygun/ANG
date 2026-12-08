@@ -1605,78 +1605,65 @@
                      08.2.2. İLETİŞİM FORMU
                 ================================================== -->
 
-            <div class="contact-panel">
-            
-                <h4 class="panel-title">Mesaj Gönder</h4>
-            
-                <p class="panel-description">
-                    Sorularınız için benimle iletişime geçebilirsiniz.
-                </p>
-            
+
+                <!-- Gizli yanıt çerçevesi -->
+                <iframe
+                    name="mailFrame"
+                    id="mailFrame"
+                    style="display:none">
+                </iframe>
+                
                 <form
                     id="contactForm"
                     class="contact-form"
-                    action="https://formsubmit.co/makifaygn@gmail.com"
+                    action="BURAYA_WEB_APP_URL"
                     method="POST"
-                >
-            
-                    <input
-                        type="hidden"
-                        name="_subject"
-                        value="Web Sitesinden Yeni İletişim Mesajı"
-                    >
-            
-                    <input
-                        type="hidden"
-                        name="_template"
-                        value="table"
-                    >
-            
+                    target="mailFrame">
+                
                     <div class="form-row">
-            
+                
                         <input
                             type="text"
                             name="name"
                             placeholder="Adınız Soyadınız"
-                            required
-                        >
-            
+                            required>
+                
                         <input
                             type="email"
                             name="email"
                             placeholder="E-posta adresiniz"
-                            required
-                        >
-            
+                            required>
+                
                     </div>
-            
+                
                     <input
                         type="text"
                         name="konu"
-                        placeholder="Konu"
-                    >
-            
+                        placeholder="Konu">
+                
                     <textarea
                         name="message"
                         placeholder="Mesajınız"
-                        required
-                    ></textarea>
-            
+                        required></textarea>
+                
+                    <!-- Bot koruması -->
                     <input
                         type="text"
                         name="_honey"
                         style="display:none"
                         tabindex="-1"
-                        autocomplete="off"
-                    >
-            
+                        autocomplete="off">
+                
                     <button type="submit">
                         Mesaj Gönder
                     </button>
-            
+                
+                    <p id="formStatus"
+                       style="margin-top:12px;text-align:center;font-size:13px;">
+                    </p>
+                
                 </form>
-            
-            </div>
+
 
                 <!-- ==================================================
                      08.2.2. İLETİŞİM FORMU - SON
@@ -1792,9 +1779,7 @@
                 siteBilgileri.instagram;
         
         
-            // FormSubmit bağlantısı
-            document.getElementById("contactForm").action =
-                "https://formsubmit.co/" + siteBilgileri.email;
+           
         
         }
         
@@ -1855,6 +1840,47 @@
            10.4. SAYFA BAŞLATMA - SON
         ================================================== */
 
+        /* ==================================================
+           10.5. form 
+        ================================================== */
+        
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+    const mailFrame = document.getElementById("mailFrame");
+    
+    let formBekliyor = false;
+    
+    contactForm.addEventListener("submit", function () {
+        formBekliyor = true;
+    
+        formStatus.textContent = "Mesajınız gönderiliyor...";
+        formStatus.style.color = "#596653";
+    
+        contactForm.querySelector("button").disabled = true;
+    });
+    
+    window.addEventListener("message", function (event) {
+    
+        if (event.source !== mailFrame.contentWindow) return;
+    
+        if (!event.data || event.data.type !== "form-result") return;
+    
+        formBekliyor = false;
+    
+        formStatus.textContent = event.data.message;
+    
+        contactForm.querySelector("button").disabled = false;
+    
+        if (event.data.success) {
+            contactForm.reset();
+            formStatus.style.color = "#596653";
+        } else {
+            formStatus.style.color = "#b00020";
+        }
+    });
+        /* ==================================================
+           10.5. form - SON
+        ================================================== */
 
     </script>
 
@@ -1978,6 +2004,7 @@
     <!-- ==================================================
          11. CAL.COM RANDEVU ENTEGRASYONU - SON
     ================================================== -->
+
 
 
 </body>
