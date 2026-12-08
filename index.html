@@ -964,6 +964,95 @@
            02.14. KÜÇÜK EKRANLAR - SON
         ================================================== */
 
+        
+/* MASAÜSTÜ İLETİŞİM DÜZENİ */
+
+        @media (min-width: 1001px) {
+        
+            .contact {
+                padding: 75px 5%;
+            }
+        
+            .contact-grid {
+                grid-template-columns: 0.65fr 1.65fr;
+                gap: 35px;
+                align-items: center;
+            }
+        
+            .contact-information {
+                max-width: 340px;
+            }
+        
+            .contact-panels {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+        
+            .contact-panel {
+                padding: 20px 16px;
+            }
+        
+            .calendar-container {
+                height: 480px;
+            }
+        
+            .contact-form textarea {
+                min-height: 110px;
+            }
+        
+            .contact-form input,
+            .contact-form textarea {
+                padding: 11px;
+                margin-bottom: 10px;
+            }
+        
+            .panel-title {
+                font-size: 19px;
+            }
+        
+            .panel-description {
+                font-size: 12px;
+            }
+        
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        
+        }
+        
+        /* TABLET VE MOBİL DÜZENİ */
+        
+        @media (max-width: 1000px) {
+        
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        
+            .contact-information {
+                max-width: 100%;
+            }
+        
+            .calendar-container {
+                height: 550px;
+            }
+        
+        }
+        
+        /* KÜÇÜK MOBİL */
+        
+        @media (max-width: 600px) {
+        
+            .contact-panels {
+                grid-template-columns: 1fr;
+            }
+        
+            .calendar-container {
+                height: 600px;
+            }
+        
+        }
+
 
         /* ==================================================
            02. CSS STİLLERİ - SON
@@ -998,11 +1087,11 @@
             unvan: "Klinik Psikolog",
 
             // İletişim bilgileri
-            email: "ornek@email.com",
+            email: "makifaygn@gmail.com",
             telefon: "+90 5XX XXX XX XX",
 
             // Sosyal medya
-            instagram: "https://instagram.com/kullaniciadi",
+            instagram: "https://instagram.com/akifaygn",
 
             // Fotoğraf dosyası
             fotograf: "ang.jpg",
@@ -1516,76 +1605,78 @@
                      08.2.2. İLETİŞİM FORMU
                 ================================================== -->
 
-                <div class="contact-panel">
-
-                    <h4 class="panel-title">
-                        Mesaj Gönder
-                    </h4>
-
-                    <p class="panel-description">
-                        Sorularınız için benimle iletişime geçebilirsiniz.
-                    </p>
-
-                    <form
-                        id="contactForm"
-                        class="contact-form"
-                        action="mailto:ornek@email.com"
-                        method="post"
-                        enctype="text/plain"
+            <div class="contact-panel">
+            
+                <h4 class="panel-title">Mesaj Gönder</h4>
+            
+                <p class="panel-description">
+                    Sorularınız için benimle iletişime geçebilirsiniz.
+                </p>
+            
+                <form
+                    id="contactForm"
+                    class="contact-form"
+                    action="https://formsubmit.co/makifaygn@gmail.com"
+                    method="POST"
+                >
+            
+                    <input
+                        type="hidden"
+                        name="_subject"
+                        value="Web Sitesinden Yeni İletişim Mesajı"
                     >
-
-                        <!-- Ad ve e-posta -->
-                        <div class="form-row">
-
-                            <input
-                                type="text"
-                                name="Ad Soyad"
-                                placeholder="Adınız Soyadınız"
-                                aria-label="Adınız Soyadınız"
-                                required
-                            >
-
-                            <input
-                                type="email"
-                                name="E-posta"
-                                placeholder="E-posta adresiniz"
-                                aria-label="E-posta adresiniz"
-                                required
-                            >
-
-                        </div>
-                        <!-- Ad ve e-posta - SON -->
-
-
-                        <!-- Konu -->
+            
+                    <input
+                        type="hidden"
+                        name="_template"
+                        value="table"
+                    >
+            
+                    <div class="form-row">
+            
                         <input
                             type="text"
-                            name="Konu"
-                            placeholder="Konu"
-                            aria-label="Konu"
-                        >
-                        <!-- Konu - SON -->
-
-
-                        <!-- Mesaj -->
-                        <textarea
-                            name="Mesaj"
-                            placeholder="Mesajınız"
-                            aria-label="Mesajınız"
+                            name="name"
+                            placeholder="Adınız Soyadınız"
                             required
-                        ></textarea>
-                        <!-- Mesaj - SON -->
-
-
-                        <!-- Gönder butonu -->
-                        <button type="submit">
-                            Mesaj Gönder
-                        </button>
-                        <!-- Gönder butonu - SON -->
-
-                    </form>
-
-                </div>
+                        >
+            
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="E-posta adresiniz"
+                            required
+                        >
+            
+                    </div>
+            
+                    <input
+                        type="text"
+                        name="konu"
+                        placeholder="Konu"
+                    >
+            
+                    <textarea
+                        name="message"
+                        placeholder="Mesajınız"
+                        required
+                    ></textarea>
+            
+                    <input
+                        type="text"
+                        name="_honey"
+                        style="display:none"
+                        tabindex="-1"
+                        autocomplete="off"
+                    >
+            
+                    <button type="submit">
+                        Mesaj Gönder
+                    </button>
+            
+                </form>
+            
+            </div>
 
                 <!-- ==================================================
                      08.2.2. İLETİŞİM FORMU - SON
@@ -1677,39 +1768,40 @@
         /* ==================================================
            10.2. İLETİŞİM BİLGİLERİNİ AKTAR
         ================================================== */
-
+        
         function iletisimBilgileriniAktar() {
-
+        
             // E-posta
             document.getElementById("emailText").textContent =
                 siteBilgileri.email;
-
+        
             document.getElementById("emailLink").href =
                 "mailto:" + siteBilgileri.email;
-
-
+        
+        
             // Telefon
             document.getElementById("phoneText").textContent =
                 siteBilgileri.telefon;
-
+        
             document.getElementById("phoneLink").href =
                 "tel:" + siteBilgileri.telefon.replace(/[^\d+]/g, "");
-
-
+        
+        
             // Instagram
             document.getElementById("instagramLink").href =
                 siteBilgileri.instagram;
-
-
-            // İletişim formu
+        
+        
+            // FormSubmit bağlantısı
             document.getElementById("contactForm").action =
-                "mailto:" + siteBilgileri.email;
-
+                "https://formsubmit.co/" + siteBilgileri.email;
+        
         }
-
+        
         /* ==================================================
            10.2. İLETİŞİM BİLGİLERİNİ AKTAR - SON
         ================================================== */
+
 
 
 
