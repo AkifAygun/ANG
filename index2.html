@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <!-- ==================================================
+         01. SAYFA TEMEL AYARLARI
+    ================================================== -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nur | Klinik Psikolog</title>
+
+    <meta name="description"
+          content="Nur | Klinik Psikolog. Psikolojik danışmanlık ve terapi hizmetleri.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap"
+          rel="stylesheet">
+
+    <!-- ==================================================
+         01. SAYFA TEMEL AYARLARI - SON
+    ================================================== -->
+
+
+    <!-- ==================================================
+         02. CSS STİLLERİ
+    ================================================== -->
+
+    <style>
+
+        /* ==================================================
+           02.1. RENKLER VE GENEL DEĞİŞKENLER
+        ================================================== */
+
+        :root {
+
+            --cream: #f7f3ed;
+            --cream-dark: #eee7dc;
+
+            --sage: #87947e;
+            --sage-dark: #596653;
+
+            --text: #3f433d;
+            --muted: #777b73;
+
+            --white: #ffffff;
+            --border: #ded8cf;
+
+            --font-body: "DM Sans", sans-serif;
+            --font-heading: "Playfair Display", serif;
+
+            --container-width: 1050px;
+
+        }
+
+
+        /* ==================================================
+           02.1. RENKLER VE GENEL DEĞİŞKENLER - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.2. RESET VE GENEL AYARLAR
+        ================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button,
+        input,
+        textarea {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: auto;
+        }
+
+        section {
+            padding: 110px 7%;
+        }
+
+
+        /* ==================================================
+           02.2. RESET VE GENEL AYARLAR - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.3. ORTAK BAŞLIK STİLLERİ
+        ================================================== */
+
+        .section-title {
+            font-family: var(--font-heading);
+            color: var(--sage-dark);
+            font-size: 44px;
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .section-label {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 11px;
+            color: var(--sage);
+            margin-bottom: 8px;
+        }
+
+
+        /* ==================================================
+           02.3. ORTAK BAŞLIK STİLLERİ - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.4. HEADER VE NAVİGASYON
+        ================================================== */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            padding: 20px 7%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: rgba(247, 243, 237, 0.92);
+            backdrop-filter: blur(12px);
+
+            border-bottom: 1px solid rgba(222, 216, 207, 0.6);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            color: var(--sage-dark);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--sage-dark);
+        }
+
+
+        /* ==================================================
+           02.4. HEADER VE NAVİGASYON - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.5. HERO / GİRİŞ BÖLÜMÜ
+        ================================================== */
+
+        .hero {
+            min-height: 100vh;
+            padding: 140px 7% 80px;
+
+            display: flex;
+            align-items: center;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+            width: 500px;
+            height: 500px;
+
+            background: #e4e9df;
+            border-radius: 50%;
+
+            top: -180px;
+            right: -100px;
+
+            z-index: -1;
+        }
+
+        .hero-container {
+            max-width: 1150px;
+            width: 100%;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 0.85fr;
+
+            gap: 80px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            color: var(--sage-dark);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(54px, 7vw, 88px);
+            font-weight: 500;
+            line-height: 1.05;
+
+            color: var(--sage-dark);
+            margin-bottom: 12px;
+        }
+
+        .hero h2 {
+            font-family: var(--font-heading);
+            font-size: 27px;
+            font-weight: 500;
+
+            color: var(--text);
+            margin-bottom: 25px;
+        }
+
+        .hero-text {
+            max-width: 590px;
+            color: var(--muted);
+            font-size: 17px;
+            margin-bottom: 32px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 13px 26px;
+            border-radius: 30px;
+
+            background: var(--sage-dark);
+            color: white;
+
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #434d3e;
+            transform: translateY(-2px);
+        }
+
+        .button-outline {
+            background: transparent;
+            color: var(--sage-dark);
+            border: 1px solid var(--sage-dark);
+        }
+
+        .button-outline:hover {
+            background: var(--sage-dark);
+            color: white;
+        }
+
+
+        /* ==================================================
+           02.5. HERO / GİRİŞ BÖLÜMÜ - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.6. PROFİL FOTOĞRAFI
+        ================================================== */
+
+        .photo-area {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .photo-frame {
+            width: min(390px, 80vw);
+            height: 500px;
+
+            border-radius: 200px 200px 25px 25px;
+            overflow: hidden;
+
+            background: var(--cream-dark);
+            position: relative;
+
+            box-shadow: 0 25px 60px rgba(75, 82, 68, 0.14);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            height: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            padding: 40px;
+
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .decor-circle {
+            position: absolute;
+
+            width: 90px;
+            height: 90px;
+
+            border-radius: 50%;
+            background: #c9d2c3;
+
+            bottom: 20px;
+            left: -35px;
+
+            z-index: -1;
+        }
+
+
+        /* ==================================================
+           02.6. PROFİL FOTOĞRAFI - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.7. HAKKIMDA BÖLÜMÜ
+        ================================================== */
+
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.7fr 1.3fr;
+
+            gap: 90px;
+            align-items: center;
+        }
+
+        .about-decoration {
+            min-height: 390px;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    rgba(135, 148, 126, 0.1),
+                    rgba(135, 148, 126, 0.1)
+                ),
+                url("images/about.jpg") center/cover;
+
+            position: relative;
+        }
+
+        .about-decoration::after {
+            content: "";
+
+            position: absolute;
+
+            width: 100px;
+            height: 100px;
+
+            border: 1px solid var(--sage);
+            border-radius: 50%;
+
+            right: -35px;
+            bottom: -35px;
+        }
+
+        .about-text {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .about-text p + p {
+            margin-top: 18px;
+        }
+
+
+        /* ==================================================
+           02.7. HAKKIMDA BÖLÜMÜ - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.8. TERAPİ YAKLAŞIMI BÖLÜMÜ
+        ================================================== */
+
+        .approach {
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .approach-intro {
+            max-width: 650px;
+            margin: 0 auto 50px;
+
+            color: var(--muted);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px 25px;
+
+            border-radius: 18px;
+            border: 1px solid var(--border);
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 15px 35px rgba(60, 65, 56, 0.08);
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 50%;
+            background: #e5ebe1;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: var(--sage-dark);
+        }
+
+        .card h4 {
+            font-family: var(--font-heading);
+            font-size: 21px;
+            font-weight: 500;
+
+            margin-bottom: 10px;
+            color: var(--sage-dark);
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+
+        /* ==================================================
+           02.8. TERAPİ YAKLAŞIMI BÖLÜMÜ - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.9. İLETİŞİM BÖLÜMÜ
+        ================================================== */
+
+        .contact {
+            background: var(--sage-dark);
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.75fr 1.25fr;
+
+            gap: 55px;
+            align-items: start;
+        }
+
+        .contact .section-title {
+            color: white;
+        }
+
+        .contact-description {
+            color: #dce2d9;
+            margin-bottom: 35px;
+        }
+
+
+        /* ==================================================
+           02.9.1. İLETİŞİM BİLGİLERİ
+        ================================================== */
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            color: #edf0eb;
+        }
+
+        .contact-icon {
+            width: 43px;
+            height: 43px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .social {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            transition: 0.3s;
+        }
+
+        .social:hover {
+            background: white;
+            color: var(--sage-dark);
+        }
+
+
+        /* ==================================================
+           02.9.1. İLETİŞİM BİLGİLERİ - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.9.2. TAKVİM VE FORM YERLEŞİMİ
+        ================================================== */
+
+        .contact-panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+
+            align-items: stretch;
+        }
+
+        .contact-panel {
+            min-width: 0;
+            background: white;
+
+            padding: 22px;
+            border-radius: 18px;
+        }
+
+        .panel-title {
+            font-family: var(--font-heading);
+            font-size: 21px;
+            font-weight: 500;
+
+            color: var(--sage-dark);
+            margin-bottom: 8px;
+        }
+
+        .panel-description {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+
+        /* ==================================================
+           02.9.2. TAKVİM VE FORM YERLEŞİMİ - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.9.3. CAL.COM RANDEVU TAKVİMİ
+        ================================================== */
+
+        .calendar-container {
+            width: 100%;
+            height: 650px;
+
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        #my-cal-inline-15min {
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+        }
+
+
+        /* ==================================================
+           02.9.3. CAL.COM RANDEVU TAKVİMİ - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.9.4. İLETİŞİM FORMU
+        ================================================== */
+
+        .contact-form {
+            width: 100%;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+
+            border: 1px solid var(--border);
+            background: #faf9f7;
+
+            padding: 14px 13px;
+            border-radius: 10px;
+
+            margin-bottom: 14px;
+
+            font-size: 13px;
+            color: var(--text);
+
+            outline: none;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--sage);
+        }
+
+        .contact-form textarea {
+            min-height: 190px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+
+            border: none;
+            padding: 14px;
+
+            border-radius: 25px;
+
+            background: var(--sage-dark);
+            color: white;
+
+            font-size: 14px;
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #414b3d;
+        }
+
+
+        /* ==================================================
+           02.9.4. İLETİŞİM FORMU - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.9. İLETİŞİM BÖLÜMÜ - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.10. FOOTER
+        ================================================== */
+
+        footer {
+            background: #465141;
+            color: #dce2d9;
+
+            text-align: center;
+            padding: 25px;
+
+            font-size: 13px;
+        }
+
+
+        /* ==================================================
+           02.10. FOOTER - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.11. ANİMASYONLAR
+        ================================================== */
+
+        .fade-up {
+            animation: fadeUp 0.9s ease both;
+        }
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* ==================================================
+           02.11. ANİMASYONLAR - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.12. TABLET RESPONSIVE
+        ================================================== */
+
+        @media (max-width: 1000px) {
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .contact-panels {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+
+        /* ==================================================
+           02.12. TABLET RESPONSIVE - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.13. MOBİL RESPONSIVE
+        ================================================== */
+
+        @media (max-width: 850px) {
+
+            header {
+                padding: 17px 5%;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 130px 6% 70px;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                text-align: center;
+            }
+
+            .hero-text {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .photo-frame {
+                height: 440px;
+            }
+
+            section {
+                padding: 80px 6%;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .about-decoration {
+                min-height: 300px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .contact {
+                text-align: center;
+            }
+
+            .contact-info {
+                align-items: center;
+            }
+
+            .socials {
+                justify-content: center;
+            }
+
+            .contact-panels {
+                text-align: left;
+            }
+
+        }
+
+
+        /* ==================================================
+           02.13. MOBİL RESPONSIVE - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02.14. KÜÇÜK EKRANLAR
+        ================================================== */
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            nav {
+                gap: 22px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding-top: 155px;
+            }
+
+            .hero h1 {
+                font-size: 55px;
+            }
+
+            .hero h2 {
+                font-size: 22px;
+            }
+
+            .photo-frame {
+                height: 390px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .contact-panels {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-container {
+                height: 650px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .contact-panel {
+                padding: 22px 18px;
+            }
+
+        }
+
+
+        /* ==================================================
+           02.14. KÜÇÜK EKRANLAR - SON
+        ================================================== */
+
+
+        /* ==================================================
+           02. CSS STİLLERİ - SON
+        ================================================== */
+
+    </style>
+
+    <!-- ==================================================
+         02. CSS STİLLERİ - HEAD SONU
+    ================================================== -->
+
+</head>
+
+
+<body>
+
+
+    <!-- ==================================================
+         03. KİŞİSEL BİLGİLER VE SİTE AYARLARI
+
+         Siteyi kişiselleştirmek için öncelikle
+         yalnızca aşağıdaki bilgileri değiştir.
+
+    ================================================== -->
+
+    <script>
+
+        const siteBilgileri = {
+
+            // Kişisel bilgiler
+            isim: "Nur",
+            unvan: "Klinik Psikolog",
+
+            // İletişim bilgileri
+            email: "ornek@email.com",
+            telefon: "+90 5XX XXX XX XX",
+
+            // Sosyal medya
+            instagram: "https://instagram.com/kullaniciadi",
+
+            // Fotoğraf dosyası
+            fotograf: "ang.jpg",
+
+            // Hakkımda bölümü
+            hakkimdaBaslik: "Hakkımda",
+
+            hakkimda1:
+                "Merhaba, ben Nur. Klinik psikolog olarak bireylerin psikolojik süreçlerini anlamalarına, kendilerini keşfetmelerine ve yaşamlarında ihtiyaç duydukları değişimleri gerçekleştirmelerine eşlik ediyorum.",
+
+            hakkimda2:
+                "Terapi sürecinin güven, anlayış ve iş birliği temelinde ilerlemesine önem veriyorum. Her bireyin hikâyesinin kendine özgü olduğuna inanıyor ve terapi sürecini kişinin ihtiyaçlarına göre şekillendiriyorum."
+
+        };
+
+    </script>
+
+    <!-- ==================================================
+         03. KİŞİSEL BİLGİLER VE SİTE AYARLARI - SON
+    ================================================== -->
+
+
+
+    <!-- ==================================================
+         04. HEADER / NAVİGASYON
+    ================================================== -->
+
+    <header>
+
+        <!-- Logo -->
+        <a href="#" class="logo" id="logo">Nur</a>
+
+        <!-- Menü bağlantıları -->
+        <nav aria-label="Ana navigasyon">
+
+            <a href="#hakkimda">Hakkımda</a>
+            <a href="#yaklasim">Yaklaşımım</a>
+            <a href="#iletisim">İletişim</a>
+
+        </nav>
+
+    </header>
+
+    <!-- ==================================================
+         04. HEADER / NAVİGASYON - SON
+    ================================================== -->
+
+
+
+    <!-- ==================================================
+         05. HERO / ANA GİRİŞ BÖLÜMÜ
+    ================================================== -->
+
+    <section class="hero" id="anasayfa">
+
+        <div class="hero-container">
+
+            <!-- Hero metinleri -->
+            <div class="fade-up">
+
+                <div class="eyebrow">
+                    Klinik Psikolog
+                </div>
+
+                <h1 id="heroName">
+                    Nur
+                </h1>
+
+                <h2 id="heroTitle">
+                    Klinik Psikolog
+                </h2>
+
+                <p class="hero-text">
+                    Kendinizi daha iyi anlamanız, duygularınızı keşfetmeniz
+                    ve yaşamınızda daha sağlıklı bir denge kurmanız için
+                    güvenli ve yargısız bir alan sunuyorum.
+                </p>
+
+                <!-- Hero butonları -->
+                <div class="buttons">
+
+                    <a href="#iletisim" class="button">
+                        İletişime Geç
+                    </a>
+
+                    <a href="#hakkimda" class="button button-outline">
+                        Hakkımda
+                    </a>
+
+                </div>
+
+            </div>
+            <!-- Hero metinleri - SON -->
+
+
+            <!-- Profil fotoğrafı -->
+            <div class="photo-area fade-up">
+
+                <div class="photo-frame">
+
+                    <img
+                        id="profilePhoto"
+                        src="ang.jpg"
+                        alt="Nur - Klinik Psikolog"
+                    >
+
+                    <!-- Fotoğraf yüklenemezse gösterilecek alan -->
+                    <div
+                        class="photo-placeholder"
+                        id="photoPlaceholder"
+                        style="display:none;"
+                    >
+
+                        <div>
+
+                            <strong>Fotoğrafını buraya ekle</strong>
+
+                            <br><br>
+
+                            <small>
+                                Fotoğraf dosyasını index.html ile
+                                aynı klasöre koy.
+                            </small>
+
+                        </div>
+
+                    </div>
+                    <!-- Fotoğraf hata alanı - SON -->
+
+                </div>
+
+                <div class="decor-circle"></div>
+
+            </div>
+            <!-- Profil fotoğrafı - SON -->
+
+        </div>
+
+    </section>
+
+    <!-- ==================================================
+         05. HERO / ANA GİRİŞ BÖLÜMÜ - SON
+    ================================================== -->
+
+
+
+    <!-- ==================================================
+         06. HAKKIMDA BÖLÜMÜ
+    ================================================== -->
+
+    <section class="about" id="hakkimda">
+
+        <div class="container about-grid">
+
+            <!-- Hakkımda görseli -->
+            <div class="about-decoration"></div>
+
+            <!-- Hakkımda metinleri -->
+            <div>
+
+                <div class="section-label">
+                    Tanışalım
+                </div>
+
+                <h3 class="section-title" id="aboutTitle">
+                    Hakkımda
+                </h3>
+
+                <div class="about-text">
+
+                    <p id="aboutText1"></p>
+
+                    <p id="aboutText2"></p>
+
+                </div>
+
+            </div>
+            <!-- Hakkımda metinleri - SON -->
+
+        </div>
+
+    </section>
+
+    <!-- ==================================================
+         06. HAKKIMDA BÖLÜMÜ - SON
+    ================================================== -->
+
+
+
+    <!-- ==================================================
+         07. TERAPİ YAKLAŞIMI BÖLÜMÜ
+    ================================================== -->
+
+    <section class="approach" id="yaklasim">
+
+        <div class="container">
+
+            <div class="section-label">
+                Terapi süreci
+            </div>
+
+            <h3 class="section-title">
+                Güvenli bir alan
+            </h3>
+
+            <p class="approach-intro">
+                Terapi sürecinde kişinin kendisini rahatça ifade edebilmesini,
+                anlaşılmış ve güvende hissetmesini önemsiyorum.
+            </p>
+
+
+            <!-- Yaklaşım kartları -->
+            <div class="cards">
+
+
+                <!-- KART 1: GÜVEN -->
+
+                <div class="card">
+
+                    <div class="card-icon">
+
+                        <svg width="25" height="25"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5">
+
+                            <path d="M20.8 8.7c0 5.2-8.8 10.3-8.8 10.3S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h4>Güven</h4>
+
+                    <p>
+                        Yargılamadan dinlemeye ve güvenli bir terapi ortamı
+                        oluşturmaya önem veriyorum.
+                    </p>
+
+                </div>
+
+                <!-- KART 1 - SON -->
+
+
+                <!-- KART 2: ÖZGÜNLÜK -->
+
+                <div class="card">
+
+                    <div class="card-icon">
+
+                        <svg width="25" height="25"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5">
+
+                            <circle cx="12" cy="7" r="3"/>
+
+                            <path d="M5 21c.7-4 3-6 7-6s6.3 2 7 6"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h4>Özgünlük</h4>
+
+                    <p>
+                        Her bireyin hikâyesinin farklı olduğunu kabul ediyor,
+                        terapi sürecini kişiye göre şekillendiriyorum.
+                    </p>
+
+                </div>
+
+                <!-- KART 2 - SON -->
+
+
+                <!-- KART 3: FARKINDALIK -->
+
+                <div class="card">
+
+                    <div class="card-icon">
+
+                        <svg width="25" height="25"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5">
+
+                            <path d="M20 4C11 4 5 8 5 15c0 3 2 5 5 5 7 0 10-7 10-16Z"/>
+
+                            <path d="M4 20c3-5 7-8 12-10"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h4>Farkındalık</h4>
+
+                    <p>
+                        Duyguları, düşünceleri ve davranışları daha iyi
+                        anlamaya yönelik bir süreç oluşturmayı amaçlıyorum.
+                    </p>
+
+                </div>
+
+                <!-- KART 3 - SON -->
+
+
+            </div>
+            <!-- Yaklaşım kartları - SON -->
+
+        </div>
+
+    </section>
+
+    <!-- ==================================================
+         07. TERAPİ YAKLAŞIMI BÖLÜMÜ - SON
+    ================================================== -->
+
+
+
+    <!-- ==================================================
+         08. İLETİŞİM VE RANDEVU BÖLÜMÜ
+
+         Bu bölümde:
+         - Sol tarafta iletişim bilgileri
+         - Sağ tarafta randevu takvimi
+         - Takvimin yanında iletişim formu bulunur.
+
+    ================================================== -->
+
+    <section class="contact" id="iletisim">
+
+        <div class="container contact-grid">
+
+
+            <!-- ==================================================
+                 08.1. İLETİŞİM BİLGİLERİ
+            ================================================== -->
+
+            <div class="contact-information">
+
+                <div class="section-label"
+                     style="color:#b9c5b2;">
+
+                    İletişim
+
+                </div>
+
+                <h3 class="section-title">
+                    Birlikte konuşalım.
+                </h3>
+
+                <p class="contact-description">
+                    Terapi süreci hakkında bilgi almak veya iletişime geçmek
+                    için aşağıdaki iletişim kanallarını kullanabilirsiniz.
+                </p>
+
+
+                <!-- E-posta -->
+                <div class="contact-info">
+
+                    <a
+                        class="contact-item"
+                        id="emailLink"
+                        href="mailto:ornek@email.com"
+                    >
+
+                        <span class="contact-icon">
+
+                            <svg width="20" height="20"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.5">
+
+                                <rect x="3" y="5"
+                                      width="18" height="14"
+                                      rx="2"/>
+
+                                <path d="m3 7 9 6 9-6"/>
+
+                            </svg>
+
+                        </span>
+
+                        <span id="emailText">
+                            ornek@email.com
+                        </span>
+
+                    </a>
+                    <!-- E-posta - SON -->
+
+
+                    <!-- Telefon -->
+                    <a
+                        class="contact-item"
+                        id="phoneLink"
+                        href="tel:+905000000000"
+                    >
+
+                        <span class="contact-icon">
+
+                            <svg width="20" height="20"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.5">
+
+                                <path d="M22 16.9v3a2 2 0 0 1-2.2 2
+                                         A19.8 19.8 0 0 1 3.1 5.2
+                                         2 2 0 0 1 5.1 3h3a2 2 0 0 1
+                                         2 1.7c.1 1 .4 2 .7 2.9
+                                         a2 2 0 0 1-.5 2.1L9 10.9
+                                         a16 16 0 0 0 4.1 4.1l1.2-1.3
+                                         a2 2 0 0 1 2.1-.5c.9.3 1.9.6
+                                         2.9.7A2 2 0 0 1 22 16.9Z"/>
+
+                            </svg>
+
+                        </span>
+
+                        <span id="phoneText">
+                            +90 5XX XXX XX XX
+                        </span>
+
+                    </a>
+                    <!-- Telefon - SON -->
+
+                </div>
+
+
+                <!-- Sosyal medya -->
+                <div class="socials">
+
+                    <a
+                        class="social"
+                        id="instagramLink"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram"
+                    >
+
+                        <svg width="19" height="19"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7">
+
+                            <rect x="3" y="3"
+                                  width="18" height="18"
+                                  rx="5"/>
+
+                            <circle cx="12" cy="12" r="4"/>
+
+                            <circle cx="17.5" cy="6.5" r="1"/>
+
+                        </svg>
+
+                    </a>
+
+                </div>
+                <!-- Sosyal medya - SON -->
+
+            </div>
+
+            <!-- ==================================================
+                 08.1. İLETİŞİM BİLGİLERİ - SON
+            ================================================== -->
+
+
+
+            <!-- ==================================================
+                 08.2. RANDEVU TAKVİMİ VE İLETİŞİM FORMU
+            ================================================== -->
+
+            <div class="contact-panels">
+
+
+                <!-- ==================================================
+                     08.2.1. CAL.COM RANDEVU TAKVİMİ
+                ================================================== -->
+
+                <div class="contact-panel">
+
+                    <h4 class="panel-title">
+                        Randevu Oluştur
+                    </h4>
+
+                    <p class="panel-description">
+                        Size uygun bir görüşme zamanı seçebilirsiniz.
+                    </p>
+
+                    <div class="calendar-container">
+
+                        <div id="my-cal-inline-15min"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- ==================================================
+                     08.2.1. CAL.COM RANDEVU TAKVİMİ - SON
+                ================================================== -->
+
+
+
+                <!-- ==================================================
+                     08.2.2. İLETİŞİM FORMU
+                ================================================== -->
+
+                <div class="contact-panel">
+
+                    <h4 class="panel-title">
+                        Mesaj Gönder
+                    </h4>
+
+                    <p class="panel-description">
+                        Sorularınız için benimle iletişime geçebilirsiniz.
+                    </p>
+
+                    <form
+                        id="contactForm"
+                        class="contact-form"
+                        action="mailto:ornek@email.com"
+                        method="post"
+                        enctype="text/plain"
+                    >
+
+                        <!-- Ad ve e-posta -->
+                        <div class="form-row">
+
+                            <input
+                                type="text"
+                                name="Ad Soyad"
+                                placeholder="Adınız Soyadınız"
+                                aria-label="Adınız Soyadınız"
+                                required
+                            >
+
+                            <input
+                                type="email"
+                                name="E-posta"
+                                placeholder="E-posta adresiniz"
+                                aria-label="E-posta adresiniz"
+                                required
+                            >
+
+                        </div>
+                        <!-- Ad ve e-posta - SON -->
+
+
+                        <!-- Konu -->
+                        <input
+                            type="text"
+                            name="Konu"
+                            placeholder="Konu"
+                            aria-label="Konu"
+                        >
+                        <!-- Konu - SON -->
+
+
+                        <!-- Mesaj -->
+                        <textarea
+                            name="Mesaj"
+                            placeholder="Mesajınız"
+                            aria-label="Mesajınız"
+                            required
+                        ></textarea>
+                        <!-- Mesaj - SON -->
+
+
+                        <!-- Gönder butonu -->
+                        <button type="submit">
+                            Mesaj Gönder
+                        </button>
+                        <!-- Gönder butonu - SON -->
+
+                    </form>
+
+                </div>
+
+                <!-- ==================================================
+                     08.2.2. İLETİŞİM FORMU - SON
+                ================================================== -->
+
+
+            </div>
+
+            <!-- ==================================================
+                 08.2. RANDEVU TAKVİMİ VE İLETİŞİM FORMU - SON
+            ================================================== -->
+
+
+        </div>
+
+    </section>
+
+    <!-- ==================================================
+         08. İLETİŞİM VE RANDEVU BÖLÜMÜ - SON
+    ================================================== -->
+
+
+
+    <!-- ==================================================
+         09. FOOTER / ALT BİLGİ
+    ================================================== -->
+
+    <footer>
+
+        © <span id="year"></span>
+
+        <span id="footerName">Nur</span>
+
+        · Klinik Psikolog
+
+    </footer>
+
+    <!-- ==================================================
+         09. FOOTER / ALT BİLGİ - SON
+    ================================================== -->
+
+
+
+    <!-- ==================================================
+         10. JAVASCRIPT İŞLEMLERİ
+    ================================================== -->
+
+    <script>
+
+
+        /* ==================================================
+           10.1. SAYFA BİLGİLERİNİ AKTAR
+        ================================================== */
+
+        function sayfaBilgileriniAktar() {
+
+            document.getElementById("logo").textContent =
+                siteBilgileri.isim;
+
+            document.getElementById("heroName").textContent =
+                siteBilgileri.isim;
+
+            document.getElementById("heroTitle").textContent =
+                siteBilgileri.unvan;
+
+            document.getElementById("aboutTitle").textContent =
+                siteBilgileri.hakkimdaBaslik;
+
+            document.getElementById("aboutText1").textContent =
+                siteBilgileri.hakkimda1;
+
+            document.getElementById("aboutText2").textContent =
+                siteBilgileri.hakkimda2;
+
+            document.getElementById("footerName").textContent =
+                siteBilgileri.isim;
+
+            document.getElementById("year").textContent =
+                new Date().getFullYear();
+
+        }
+
+        /* ==================================================
+           10.1. SAYFA BİLGİLERİNİ AKTAR - SON
+        ================================================== */
+
+
+
+        /* ==================================================
+           10.2. İLETİŞİM BİLGİLERİNİ AKTAR
+        ================================================== */
+
+        function iletisimBilgileriniAktar() {
+
+            // E-posta
+            document.getElementById("emailText").textContent =
+                siteBilgileri.email;
+
+            document.getElementById("emailLink").href =
+                "mailto:" + siteBilgileri.email;
+
+
+            // Telefon
+            document.getElementById("phoneText").textContent =
+                siteBilgileri.telefon;
+
+            document.getElementById("phoneLink").href =
+                "tel:" + siteBilgileri.telefon.replace(/[^\d+]/g, "");
+
+
+            // Instagram
+            document.getElementById("instagramLink").href =
+                siteBilgileri.instagram;
+
+
+            // İletişim formu
+            document.getElementById("contactForm").action =
+                "mailto:" + siteBilgileri.email;
+
+        }
+
+        /* ==================================================
+           10.2. İLETİŞİM BİLGİLERİNİ AKTAR - SON
+        ================================================== */
+
+
+
+        /* ==================================================
+           10.3. PROFİL FOTOĞRAFINI YÜKLE
+        ================================================== */
+
+        function profilFotografiniYukle() {
+
+            const foto = document.getElementById("profilePhoto");
+
+            const placeholder =
+                document.getElementById("photoPlaceholder");
+
+            foto.src = siteBilgileri.fotograf;
+
+            foto.addEventListener("error", function () {
+
+                this.style.display = "none";
+
+                placeholder.style.display = "flex";
+
+            });
+
+        }
+
+        /* ==================================================
+           10.3. PROFİL FOTOĞRAFINI YÜKLE - SON
+        ================================================== */
+
+
+
+        /* ==================================================
+           10.4. SAYFA BAŞLATMA
+        ================================================== */
+
+        function siteyiBaslat() {
+
+            sayfaBilgileriniAktar();
+
+            iletisimBilgileriniAktar();
+
+            profilFotografiniYukle();
+
+        }
+
+        // Siteyi başlat
+        siteyiBaslat();
+
+        /* ==================================================
+           10.4. SAYFA BAŞLATMA - SON
+        ================================================== */
+
+
+    </script>
+
+    <!-- ==================================================
+         10. JAVASCRIPT İŞLEMLERİ - SON
+    ================================================== -->
+
+
+
+    <!-- ==================================================
+         11. CAL.COM RANDEVU ENTEGRASYONU
+
+         Randevu bağlantısını değiştirmek için aşağıdaki
+         calLink değerini düzenleyebilirsin.
+
+    ================================================== -->
+
+    <script type="text/javascript">
+
+        (function (C, A, L) {
+
+            let p = function (a, ar) {
+                a.q.push(ar);
+            };
+
+            let d = C.document;
+
+            C.Cal = C.Cal || function () {
+
+                let cal = C.Cal;
+                let ar = arguments;
+
+                if (!cal.loaded) {
+
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+
+                    d.head.appendChild(
+                        d.createElement("script")
+                    ).src = A;
+
+                    cal.loaded = true;
+
+                }
+
+                if (ar[0] === L) {
+
+                    const api = function () {
+                        p(api, arguments);
+                    };
+
+                    const namespace = ar[1];
+
+                    api.q = api.q || [];
+
+                    if (typeof namespace === "string") {
+
+                        cal.ns[namespace] =
+                            cal.ns[namespace] || api;
+
+                        p(cal.ns[namespace], ar);
+
+                        p(cal, ["initNamespace", namespace]);
+
+                    } else {
+
+                        p(cal, ar);
+
+                    }
+
+                    return;
+
+                }
+
+                p(cal, ar);
+
+            };
+
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+
+
+        // Cal.com başlatma
+        Cal("init", "15min", {
+            origin: "https://app.cal.com"
+        });
+
+
+        // URL parametrelerini aktar
+        Cal.config = Cal.config || {};
+
+        Cal.config.forwardQueryParams = true;
+
+
+        // Takvimi sayfaya yerleştir
+        Cal.ns["15min"]("inline", {
+
+            elementOrSelector: "#my-cal-inline-15min",
+
+            config: {
+                layout: "month_view",
+                useSlotsViewOnSmallScreen: "true",
+                theme: "auto"
+            },
+
+            // Randevu bağlantısı
+            calLink: "mehmet-akif-aygun-v3mro3/15min"
+
+        });
+
+
+        // Takvim arayüzü
+        Cal.ns["15min"]("ui", {
+
+            hideEventTypeDetails: true,
+            layout: "month_view"
+
+        });
+
+    </script>
+
+    <!-- ==================================================
+         11. CAL.COM RANDEVU ENTEGRASYONU - SON
+    ================================================== -->
+
+
+</body>
+
+</html>
