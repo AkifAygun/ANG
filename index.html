@@ -1616,7 +1616,7 @@
                 <form
                     id="contactForm"
                     class="contact-form"
-                    action="https://script.google.com/macros/s/AKfycbxUfCeUUOKSwv0Zkim1FnwcQRyEBicCGBJf5F3UZkaxCtL9heGM2oU3G6G5bSFTDKX2cQ/exec"
+                    action="https://script.google.com/macros/s/AKfycbxIgbElzufplIOaFRe3R7AMTjP4RKK0lkkV9HhcRRmrkf9psS_OlQJ9BuuF4oQX6Vix2Q/exec"
                     method="POST"
                     target="mailFrame">
                 
@@ -1845,13 +1845,38 @@
         ================================================== */
         
 
+        
         const contactForm = document.getElementById("contactForm");
         const formStatus = document.getElementById("formStatus");
-        const mailFrame = document.getElementById("mailFrame");
-        
         const submitButton = contactForm.querySelector("button");
         
+        let aktifRequestId = null;
+        
+        // Gizli işlem numarası alanı
+        let requestInput = contactForm.querySelector(
+            'input[name="requestId"]'
+        );
+        
+        if (!requestInput) {
+            requestInput = document.createElement("input");
+            requestInput.type = "hidden";
+            requestInput.name = "requestId";
+            contactForm.appendChild(requestInput);
+        }
+        
+        
+        // Form gönderimi
         contactForm.addEventListener("submit", function () {
+        
+            if (aktifRequestId) return;
+        
+            aktifRequestId = (
+                window.crypto && crypto.randomUUID
+            )
+                ? crypto.randomUUID()
+                : Date.now() + "-" + Math.random().toString(36).slice(2);
+        
+            requestInput.value = aktifRequestId;
         
             formStatus.textContent = "Mesajınız gönderiliyor...";
             formStatus.style.color = "#596653";
@@ -1861,21 +1886,30 @@
         
         });
         
+        
+        // Apps Script yanıtı
         window.addEventListener("message", function (event) {
         
-            if (event.source !== mailFrame.contentWindow) return;
+            const data = event.data;
         
-            if (!event.data || event.data.type !== "form-result") return;
+            if (!data || data.type !== "form-result") return;
         
-            formStatus.textContent = event.data.message;
+            // Yalnızca aktif gönderimin cevabını kabul et
+            if (!aktifRequestId || data.requestId !== aktifRequestId) {
+                return;
+            }
+        
+            aktifRequestId = null;
         
             submitButton.disabled = false;
             submitButton.textContent = "Mesaj Gönder";
         
-            if (event.data.success) {
+            formStatus.textContent = data.message;
         
-                contactForm.reset();
+            if (data.success) {
+        
                 formStatus.style.color = "#596653";
+                contactForm.reset();
         
             } else {
         
