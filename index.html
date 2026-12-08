@@ -1616,7 +1616,7 @@
                 <form
                     id="contactForm"
                     class="contact-form"
-                    action="https://script.google.com/macros/s/AKfycbwmKKmUKIXjeiSyhHbhPf7lpPjv8VFGhgbCvqEUhBgj31-YFp6wW3SAN18apCRbfmZdpw/exec"
+                    action="https://script.google.com/macros/s/AKfycbxUfCeUUOKSwv0Zkim1FnwcQRyEBicCGBJf5F3UZkaxCtL9heGM2oU3G6G5bSFTDKX2cQ/exec"
                     method="POST"
                     target="mailFrame">
                 
@@ -1844,40 +1844,47 @@
            10.5. form 
         ================================================== */
         
-    const contactForm = document.getElementById("contactForm");
-    const formStatus = document.getElementById("formStatus");
-    const mailFrame = document.getElementById("mailFrame");
-    
-    let formBekliyor = false;
-    
-    contactForm.addEventListener("submit", function () {
-        formBekliyor = true;
-    
-        formStatus.textContent = "Mesajınız gönderiliyor...";
-        formStatus.style.color = "#596653";
-    
-        contactForm.querySelector("button").disabled = true;
-    });
-    
-    window.addEventListener("message", function (event) {
-    
-        if (event.source !== mailFrame.contentWindow) return;
-    
-        if (!event.data || event.data.type !== "form-result") return;
-    
-        formBekliyor = false;
-    
-        formStatus.textContent = event.data.message;
-    
-        contactForm.querySelector("button").disabled = false;
-    
-        if (event.data.success) {
-            contactForm.reset();
+
+        const contactForm = document.getElementById("contactForm");
+        const formStatus = document.getElementById("formStatus");
+        const mailFrame = document.getElementById("mailFrame");
+        
+        const submitButton = contactForm.querySelector("button");
+        
+        contactForm.addEventListener("submit", function () {
+        
+            formStatus.textContent = "Mesajınız gönderiliyor...";
             formStatus.style.color = "#596653";
-        } else {
-            formStatus.style.color = "#b00020";
-        }
-    });
+        
+            submitButton.disabled = true;
+            submitButton.textContent = "Gönderiliyor...";
+        
+        });
+        
+        window.addEventListener("message", function (event) {
+        
+            if (event.source !== mailFrame.contentWindow) return;
+        
+            if (!event.data || event.data.type !== "form-result") return;
+        
+            formStatus.textContent = event.data.message;
+        
+            submitButton.disabled = false;
+            submitButton.textContent = "Mesaj Gönder";
+        
+            if (event.data.success) {
+        
+                contactForm.reset();
+                formStatus.style.color = "#596653";
+        
+            } else {
+        
+                formStatus.style.color = "#b00020";
+        
+            }
+        
+        });
+
         /* ==================================================
            10.5. form - SON
         ================================================== */
